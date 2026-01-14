@@ -1,0 +1,226 @@
+.book-list {
+    padding: 2.5rem 2rem 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: #e5e7eb;
+}
+
+.book-list-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    padding-bottom: 1rem;
+}
+
+.book-list-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.book-list-kicker {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #64748b;
+}
+
+.book-list-heading {
+    color: #f9fafb;
+    font-size: 1.85rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    text-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+    animation: bookListTitleIn 0.6s ease-out forwards;
+}
+
+.book-list-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.4rem;
+    width: 72px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f172a, #22d3ee, #6366f1);
+    opacity: 0.9;
+    overflow: hidden;
+}
+
+.book-list-subtitle {
+    margin-top: 0.45rem;
+    font-size: 0.9rem;
+    color: #9ca3af;
+    max-width: 520px;
+}
+
+.book-list-count {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(30, 64, 175, 0.7);
+    font-size: 0.85rem;
+    color: #e5e7eb;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    animation: bookListCountIn 0.6s ease-out 0.1s backwards;
+}
+
+.book-list-count::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #22c55e 0, #16a34a 45%, transparent 75%);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
+}
+
+/* Animations du header de liste */
+@keyframes bookListTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bookListCountIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.error {
+    text-align: center;
+    padding: 3rem;
+    color: #9ca3af;
+    font-size: 1.2rem;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+.book-card {
+    background: radial-gradient(circle at top left, #020617 0, #020617 35%, #020617 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(102, 126, 234, 0.3);
+}
+
+.book-cover {
+    width: 100%;
+    height: 280px;
+    background: radial-gradient(circle at 10% 0%, #22d3ee 0%, #6366f1 40%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.book-card:hover .book-cover img {
+    transform: scale(1.05);
+}
+
+.book-info {
+    padding: 1.3rem 1.25rem 1.3rem;
+}
+
+.book-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e5e7eb;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-subtitle {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    margin: 0 0 1rem 0;
+    font-style: italic;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+}
+
+.edition-count,
+.publish-year {
+    background: rgba(15, 23, 42, 0.9);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .book-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .book-cover {
+        height: 220px;
+    }
+
+    .book-info {
+        padding: 1rem;
+    }
+
+    .book-title {
+        font-size: 1rem;
+    }
+}

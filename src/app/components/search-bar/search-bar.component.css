@@ -1,0 +1,206 @@
+/* Professional Library Search Bar Design */
+
+.search-bar {
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+    padding: 1.5rem 2rem;
+    backdrop-filter: blur(14px);
+}
+
+.search-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: end;
+}
+
+.search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.search-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #e5e7eb;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #e5e7eb;
+    background: rgba(15, 23, 42, 0.95);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #9ca3af;
+    box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.1);
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Year Input Specific Styles */
+.year-input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    border: 2px solid rgba(148, 163, 184, 0.6);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.year-input-wrapper:focus-within {
+    border-color: #9ca3af;
+    box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.1);
+}
+
+.year-input {
+    flex: 1;
+    border: none;
+    text-align: center;
+    font-weight: 600;
+    padding: 0 0.5rem;
+    min-width: 80px;
+}
+
+.year-input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.year-btn {
+    width: 40px;
+    border: none;
+    background: rgba(15, 23, 42, 0.9);
+    color: #9ca3af;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.year-btn:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.year-btn:active {
+    background: #d1d5db;
+}
+
+.year-btn-down {
+    border-right: 1px solid #d1d5db;
+}
+
+.year-btn-up {
+    border-left: 1px solid #d1d5db;
+}
+
+/* Search Buttons */
+.search-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.search-btn-primary {
+    background: #1f2937;
+    color: #ffffff;
+}
+
+.search-btn-primary:hover:not(:disabled) {
+    background: #374151;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(31, 41, 55, 0.2);
+}
+
+.search-btn-primary:disabled {
+    background: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.search-btn-secondary {
+    background: #6b7280;
+    color: #ffffff;
+}
+
+.search-btn-secondary:hover {
+    background: #4b5563;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(107, 114, 128, 0.2);
+}
+
+.search-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .search-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .search-bar {
+        padding: 1rem;
+    }
+
+    .search-input-group {
+        flex-direction: column;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .year-input-wrapper {
+        order: -1;
+    }
+}
+
+/* Remove number input arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}

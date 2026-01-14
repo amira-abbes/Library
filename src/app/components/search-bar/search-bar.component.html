@@ -1,0 +1,49 @@
+<div class="search-bar">
+    <div class="search-container">
+       
+        <div class="search-section">
+            <label class="search-label">Search by Title</label>
+            <div class="search-input-group">
+                <input
+                    type="text"
+                    class="search-input"
+                    [(ngModel)]="searchTitle"
+                    placeholder="Enter book title..."
+                    (input)="onTitleInput()"
+                />
+            </div>
+        </div>
+
+      
+        <div class="search-section">
+            <label class="search-label">Search by First Publish Year</label>
+            <div class="search-input-group">
+                <div class="year-input-wrapper">
+                    <button class="year-btn year-btn-down" (click)="decrementYear()" title="Previous year">
+                        −
+                    </button>
+                    <input
+                        type="number"
+                        class="search-input year-input"
+                        [(ngModel)]="searchYear"
+                        min="1900"
+                        max="2030"
+                        placeholder="Year"
+                    />
+                    <button class="year-btn year-btn-up" (click)="incrementYear()" title="Next year">
+                        +
+                    </button>
+                </div>
+
+                <!-- Bouton unique "Search" : titre ET année -->
+                <button
+                    class="search-btn search-btn-primary"
+                    (click)="onSearchClick()"
+                    [disabled]="!searchTitle.trim() || !searchYear"
+                >
+                    Search
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
